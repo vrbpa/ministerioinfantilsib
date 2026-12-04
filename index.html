@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Ensino · Janeiro 2027 · Ministério Infantil</title>
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
+
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
+    }
+
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
+        } else {
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
+    }
+
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
+    }
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+          }
+          out.push(row);
+        }
+        return out;
+      }
+    };
+    return mock;
+  }
+
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
+
+</script>
+<style>
+:root {
+  --accent: #1B6B48;
+  --green-main: #1B6B48;
+  --accent-text: #1B6B48;
+  --accent-contrast: #ffffff;
+  --gold: #C79A3B;
+  --green-soft: #E8F3EC;
+  --ink: #1A1A1A;
+  --ink-2: #5A5A5A;
+  --paper: #FBFBF9;
+  --line: #E3E3DE;
+  --amber-bg: #FFF4DC;
+  --amber-ink: #7A5410;
+  --green-ink: #145238;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 17px;
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Capa */
+.cover {
+  width: 100%; max-width: 720px; margin: 0 auto 12px; height: 3cm; max-height: 3cm; overflow: hidden;
+  position: relative; border-radius: 14px; background: linear-gradient(120deg, #1B6B48 0%, #2E8B57 100%);
+}
+.cover-frame { position: absolute; inset: 0; }
+.cover-fallback {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 0;
+  color: #fff; font-size: 13px; letter-spacing: 0.16em; text-align: center;
+}
+.cover img {
+  position: relative; z-index: 1; display: block; width: 100%; height: 100%; margin: 0;
+  object-fit: cover; object-position: center 38%;
+}
+.cover-rule { display: none; }
+@media (max-width: 640px) {
+  .cover { height: 2.5cm; max-height: 2.5cm; }
+}
+
+/* Perfis de liderança */
+.profiles { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+@media (min-width: 640px) { .profiles { grid-template-columns: 1fr 1fr; } }
+.profile-card {
+  background: #fff; border: 1px solid #E3E3DE; border-radius: 14px; padding: 18px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); display: flex; gap: 14px; align-items: center;
+}
+.avatar-wrap { position: relative; flex: 0 0 auto; }
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid #E8F3EC;
+  box-shadow: 0 0 0 1px #C79A3B; display: block;
+}
+.avatar-fallback {
+  display: none; width: 72px; height: 72px; border-radius: 50%; background: #1B6B48; color: #fff;
+  align-items: center; justify-content: center; font-weight: 700; font-size: 26px; border: 3px solid #E8F3EC;
+  box-shadow: 0 0 0 1px #C79A3B;
+}
+@media (min-width: 640px) {
+  .avatar, .avatar-fallback { width: 96px; height: 96px; }
+  .avatar-fallback { font-size: 32px; }
+}
+.profile-name { font-size: 17px; font-weight: 700; margin: 0; }
+.profile-role { font-size: 13px; color: #5A5A5A; margin: 2px 0 0; }
+.profile-church { font-size: 12px; color: #5A5A5A; margin: 2px 0 0; }
+
+/* Cabeçalho fixo */
+.site-header {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--accent); color: #fff;
+  padding: 12px 0 14px;
+}
+.site-header .eyebrow-line { font-size: 12px; letter-spacing: .04em; opacity: .92; margin: 0; }
+.site-header h1 { font-size: 20px; font-weight: 700; margin: 2px 0 0; line-height: 1.25; }
+.site-header .sub { font-size: 13px; margin: 2px 0 0; color: #F3E7C6; }
+
+/* Barra de busca e fonte */
+.toolbar {
+  position: sticky; top: var(--hdr, 92px); z-index: 25;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.search-wrap { position: relative; flex: 1 1 220px; min-width: 0; }
+.search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--ink-2); pointer-events: none; }
+.search-wrap input {
+  width: 100%; box-sizing: border-box; padding: 10px 40px 10px 36px;
+  border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px;
+  background: #fff; color: var(--ink);
+}
+.search-wrap input:focus { border-color: var(--accent); outline: 3px solid rgba(199,154,59,.45); outline-offset: 0; }
+.search-clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  border: 0; background: transparent; color: var(--ink-2); font-size: 18px; padding: 6px 8px; cursor: pointer; border-radius: 8px;
+}
+.font-controls { display: flex; gap: 6px; }
+.font-btn {
+  border: 1px solid var(--accent); background: #fff; color: var(--accent-text);
+  border-radius: 10px; padding: 8px 12px; font: inherit; font-weight: 600; cursor: pointer; min-width: 44px; min-height: 40px;
+}
+.font-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.font-btn:hover { background: var(--green-soft); }
+.font-btn[aria-pressed="true"]:hover { background: #155637; }
+
+/* Abas em pills */
+.tabs-bar {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px 12px;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+@media (min-width: 641px) { .tabs-bar { grid-template-columns: repeat(3, 1fr); } }
+.pill {
+  width: 100%; box-sizing: border-box; min-height: 42px; padding: 10px 8px; text-align: center;
+  font-size: 13px; font-weight: 600; line-height: 1.25; white-space: normal;
+  border: 1px solid #E3E3DE; border-radius: 10px; background: #FFFFFF; color: #1A1A1A;
+  font-family: inherit; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+@media (hover: hover) { .pill:hover { background: #E8F3EC; } }
+.pill:focus-visible { outline: 2px solid #C79A3B; outline-offset: 2px; }
+.pill[aria-selected="true"] { background: #1B6B48; border-color: #1B6B48; color: #FFFFFF; }
+
+/* Layout */
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.section-title { font-size: 22px; font-weight: 700; margin: 24px 0 6px; color: var(--ink); }
+.section-sub { font-size: 14px; color: var(--ink-2); margin: 0 0 16px; }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); padding: 18px; margin-bottom: 16px;
+}
+.card h2, .card h3 { margin: 0 0 6px; font-weight: 700; }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; }
+.pill-tag {
+  display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; line-height: 1.4;
+}
+.tag-green { background: var(--green-soft); color: var(--green-ink); border: 1px solid #BFE0CD; }
+.tag-amber { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #F1D79A; }
+.tag-neutral { background: #F1F1EE; color: var(--ink-2); border: 1px solid var(--line); }
+
+/* Aula seletor */
+.lesson-select { margin: 8px 0 18px; }
+.lesson-select { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 900px) { .lesson-select { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .lesson-select { grid-template-columns: repeat(2, 1fr); } }
+.chip {
+  position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  padding: 12px 10px; min-height: 68px; border-radius: 12px; border: 1px solid #DDDDDD;
+  background: #fff; color: #1A1A1A; font: inherit; text-align: center; cursor: pointer;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.chip:hover { border-color: #1B6B48; background: #F2F9F5; }
+.chip:focus-visible { outline: 2px solid #1B6B48; outline-offset: 2px; }
+.chip[aria-pressed="true"] { background: #1B6B48; border-color: #144F35; color: #fff; box-shadow: 0 2px 8px rgba(27,107,72,.25); }
+.chip[aria-pressed="true"]:hover { background: #1B6B48; }
+.chip .n { font-weight: 700; font-size: 14px; }
+.chip .d { font-size: 12px; color: #666666; }
+.chip[aria-pressed="true"] .d { color: #fff; }
+.chip .badge35 {
+  position: absolute; top: 5px; right: 5px; width: 20px; height: 20px; border-radius: 50%;
+  background: #1B6B48; color: #fff; font-size: 9px; font-weight: 700; line-height: 20px; text-align: center;
+}
+.chip[aria-pressed="true"] .badge35 { background: #fff; color: #1B6B48; }
+@media print { .print-only-current #lessonChips, .print-only-current .section-title, .print-only-current .section-sub, .print-only-current .nav-lessons, .print-only-current #printCurrent { display: none !important; } }
+
+/* Aula */
+.lesson-head { border-left: 5px solid var(--gold); padding-left: 14px; margin-bottom: 14px; }
+.lesson-head .meta { font-size: 14px; color: var(--ink-2); margin-bottom: 4px; }
+.lesson-head h2 { font-size: 26px; font-weight: 700; margin: 0 0 8px; line-height: 1.25; color: var(--accent); }
+.materials-strip {
+  background: var(--green-soft); border-radius: 10px; padding: 10px 14px; font-size: 15px; margin-bottom: 16px;
+}
+.materials-strip strong { color: var(--green-ink); }
+.block-label { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 700; margin: 18px 0 6px; }
+.lesson-body p, .lesson-body li { font-size: 17px; line-height: 1.65; margin: 0 0 10px; }
+.lesson-body ul { padding-left: 20px; margin: 0 0 10px; }
+.versions { display: grid; gap: 12px; }
+.version { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fff; }
+.version h4 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+.version-label { font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+.mats-box {
+  border: 2px solid var(--gold); background: #FFFBF1; border-radius: 14px; padding: 16px; margin-top: 18px;
+}
+.mats-box h3 { margin: 0 0 8px; font-size: 18px; color: #6B4C0E; }
+.mats-box ul { margin: 0; padding-left: 20px; }
+.nav-lessons { display: flex; justify-content: space-between; gap: 10px; margin: 24px 0 12px; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 10px;
+  padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px;
+}
+.btn:hover { background: #155637; }
+.btn.ghost { background: #fff; color: var(--accent-text); }
+.btn.ghost:hover { background: var(--green-soft); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Cronograma */
+.summary-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.grid-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .grid-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .grid-cards { grid-template-columns: repeat(3, 1fr); } }
+.sched-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+  cursor: pointer; text-align: left; font: inherit; color: inherit; display: flex; gap: 12px; align-items: flex-start;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); transition: border-color .15s, transform .15s;
+}
+.sched-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.sched-num {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: var(--green-soft); color: var(--green-ink);
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.sched-body { min-width: 0; }
+.sched-date { font-size: 18px; font-weight: 700; color: var(--accent); }
+.sched-day { font-size: 14px; color: var(--ink-2); }
+.sched-title { font-size: 16px; font-weight: 600; margin: 6px 0 2px; line-height: 1.35; }
+.sched-ref { font-size: 14px; color: var(--ink-2); margin-bottom: 8px; }
+
+/* Liderança / textos */
+.letter { font-size: 17px; line-height: 1.7; }
+.letter p { margin: 0 0 12px; }
+.sign { font-weight: 600; margin-top: 8px; }
+.notice {
+  border-left: 4px solid var(--gold); background: #FFFBF1; padding: 12px 14px; border-radius: 8px; font-size: 15px; margin-bottom: 14px;
+}
+.cards-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .cards-2 { grid-template-columns: 1fr 1fr; } }
+.summary-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.summary-card .big { font-size: 22px; font-weight: 700; color: var(--accent); }
+.summary-card .cap { font-size: 13px; color: var(--ink-2); }
+
+/* Busca */
+.results-head { font-size: 16px; margin: 14px 0; }
+.result { cursor: pointer; }
+.result:hover { border-color: var(--accent); }
+.result .where { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.result p { margin: 0; font-size: 16px; line-height: 1.6; }
+mark { background: #F6E3B0; color: #1A1A1A; padding: 0 2px; border-radius: 3px; }
+.empty { text-align: center; padding: 28px 16px; color: var(--ink-2); }
+
+/* Botão voltar ao topo */
+.to-top {
+  position: fixed; right: 16px; bottom: 16px; z-index: 40;
+  background: var(--accent); color: #fff; border: 0; border-radius: 999px;
+  padding: 12px 16px; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  display: none; min-height: 44px;
+}
+.to-top.show { display: inline-flex; align-items: center; gap: 6px; }
+
+footer.site-footer { border-top: 1px solid var(--line); margin-top: 32px; padding: 18px 0 40px; font-size: 14px; color: var(--ink-2); }
+footer.site-footer .row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+body.reading { font-size: 22px; }
+body.reading .lesson-body p, body.reading .lesson-body li, body.reading .letter, body.reading .version p { font-size: 22px; line-height: 1.7; }
+body.reading .lesson-head h2 { font-size: 32px; }
+
+/* Impressão */
+@media print {
+  .site-header, .toolbar, .tabs-bar, .btn, .font-controls, .to-top, .lesson-select, .nav-lessons, .search-wrap, .no-print { display: none !important; }
+  .cover { max-width: 100%; height: 3cm !important; max-height: 3cm !important; break-before: auto; break-after: auto; page-break-before: auto; page-break-after: auto; }
+  .cover img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; }
+  .cover-fallback { height: 100%; border-radius: 0 !important; }
+  .profiles { display: flex; flex-direction: row; gap: 8px; }
+  .profile-card { box-shadow: none !important; flex: 1 1 0; }
+  .profile-card .avatar, .profile-card .avatar-fallback { width: 22mm; height: 22mm; box-shadow: none !important; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  .card, .version, .mats-box, .summary-card, .sched-card { box-shadow: none !important; border: 1px solid #000 !important; background: #fff !important; }
+  .lesson-head h2, .section-title, .sched-date, .block-label { color: #000 !important; }
+  .lesson-body p, .lesson-body li, .letter, .card p { font-size: 11pt !important; }
+  .panel-view { page-break-after: always; }
+  .panel-view:last-child { page-break-after: auto; }
+  .tag-green, .tag-amber, .tag-neutral, .materials-strip { background: #fff !important; color: #000 !important; border: 1px solid #000 !important; }
+  mark { background: none; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-fallback" aria-hidden="true">MINISTÉRIO INFANTIL · 2027</div>
+  <img src="Capa_SIB_2027.png" alt="Capa do Plano de Ensino 2027 — Ministério Infantil" loading="eager" decoding="async"
+    onerror="this.style.display='none';">
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <p class="eyebrow-line">Segunda Igreja Batista de Rondonópolis · Ministério Infantil</p>
+    <h1>Plano de Ensino · Janeiro 2027</h1>
+    <p class="sub">Um ano com Deus: gratidão e esperança</p>
+  </div>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <div class="wrap">
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <div class="search-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="Buscar em todo o plano" aria-label="Buscar em todo o plano de ensino" autocomplete="off">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Limpar busca" hidden>✕</button>
+      </div>
+      <div class="font-controls" role="group" aria-label="Tamanho da letra">
+        <button type="button" class="font-btn" id="fontDown" aria-label="Diminuir letra">A−</button>
+        <button type="button" class="font-btn" id="fontUp" aria-label="Aumentar letra">A+</button>
+        <button type="button" class="font-btn" id="readMode" aria-pressed="false" aria-label="Modo leitura com fonte grande">Aa</button>
+      </div>
+    </div>
+    <nav class="tabs-bar" role="tablist" aria-label="Seções do plano" id="tabs">
+      <button type="button" class="pill active" role="tab" data-tab="lideranca" aria-selected="true">Liderança</button>
+      <button type="button" class="pill" role="tab" data-tab="aulas" aria-selected="false">Aulas</button>
+      <button type="button" class="pill" role="tab" data-tab="introducao" aria-selected="false">Introdução</button>
+      <button type="button" class="pill" role="tab" data-tab="orientacoes" aria-selected="false">Orientações</button>
+      <button type="button" class="pill" role="tab" data-tab="cronograma" aria-selected="false">Cronograma</button>
+      <button type="button" class="pill" role="tab" data-tab="conclusao" aria-selected="false">Conclusão</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <!-- Resultados de busca -->
+  <section id="searchView" hidden aria-live="polite"></section>
+
+  <!-- ABA AULAS -->
+  <section id="tab-aulas" class="panel-view">
+    <div class="row between">
+      <div>
+        <h2 class="section-title">As 14 aulas de janeiro</h2>
+        <p class="section-sub">Cada aula traz a versão para 3 a 5 anos e a versão para 6 a 10 anos dos itens que mudam.</p>
+      </div>
+      <div>
+        <button type="button" class="btn" id="printCurrent" style="background:#2E8B57;border-color:#2E8B57;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:700">🖨 Imprimir / Salvar em PDF</button>
+        <p class="muted" style="font-size:12px;margin:6px 0 0;text-align:right">Imprime a aula aberta. Para imprimir outra, selecione no quadro acima.</p>
+      </div>
+    </div>
+    <div class="lesson-select" id="lessonChips" role="group" aria-label="Escolher aula"></div>
+    <article id="lessonView" aria-live="polite"></article>
+    <div class="nav-lessons">
+      <button type="button" class="btn ghost" id="prevLesson">‹ Aula anterior</button>
+      <button type="button" class="btn" id="nextLesson">Próxima aula ›</button>
+    </div>
+  </section>
+
+  <!-- ABA CRONOGRAMA -->
+  <section id="tab-cronograma" class="panel-view" hidden>
+    <h2 class="section-title">Cronograma do mês</h2>
+    <p class="section-sub">Toque em um encontro para abrir a aula.</p>
+    <div class="summary-row">
+      <span class="pill-tag tag-green">14 encontros para 3 a 5 anos</span>
+      <span class="pill-tag tag-amber">8 encontros para 6 a 10 anos</span>
+      <span class="pill-tag tag-neutral">3 a 31 de janeiro de 2027</span>
+    </div>
+    <div class="grid-cards" id="schedGrid"></div>
+  </section>
+
+  <!-- ABA LIDERANÇA -->
+  <section id="tab-lideranca" class="panel-view" hidden>
+    <h2 class="section-title">Liderança</h2>
+    <p class="section-sub">Palavras do pastor e da líder do Ministério Infantil para o mês.</p>
+    <div class="profiles">
+      <div class="profile-card">
+        <div class="avatar-wrap">
+          <img class="avatar" src="Pesset_6_.jpg" alt="Cristiano Pesset, Pastor Presidente" loading="lazy" decoding="async"
+            style="object-position:center 30%"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="avatar-fallback" aria-hidden="true">CP</div>
+        </div>
+        <div>
+          <p class="profile-name">Cristiano Pesset</p>
+          <p class="profile-role">Pastor Presidente</p>
+          <p class="profile-church">Segunda Igreja Batista de Rondonópolis/MT</p>
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="avatar-wrap">
+          <img class="avatar" src="Thalita.jpg" alt="Thalita Santos do Reis, Líder do Ministério Infantil" loading="lazy" decoding="async"
+            style="object-position:center 28%"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="avatar-fallback" aria-hidden="true">TR</div>
+        </div>
+        <div>
+          <p class="profile-name">Thalita Santos do Reis</p>
+          <p class="profile-role">Líder do Ministério Infantil</p>
+          <p class="profile-church">Segunda Igreja Batista de Rondonópolis/MT</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>PALAVRA PASTORAL — 1º TRIMESTRE DE 2027</h3>
+      <div class="letter">
+        <p>O primeiro trimestre de 2027 foi organizado em torno de um único movimento: do olhar para trás ao olhar para a cruz. Em janeiro, ensinamos gratidão e esperança, porque as misericórdias do Senhor se renovam cada manhã (Lamentações 3.22-23). Em fevereiro, mostramos onde essa esperança se vive: a igreja, casa de Deus e corpo de Cristo, onde cada criança já tem lugar. Em março, entregamos o fundamento de tudo: Jesus morreu e ressuscitou por ela. Gratidão, pertencimento e cruz não são três temas justapostos; são um caminho, e as crianças o percorrem conosco ao longo do trimestre.</p>
+        <p>Peço a cada voluntário que prepare a aula olhando para a seguinte. Quem ensina gratidão em janeiro prepara o coração que vai se alegrar em pertencer em fevereiro e que, em março, vai compreender por que a cruz é boa notícia. Nenhuma aula termina em si mesma. E lembrem-se: a lição que a criança guarda não é apenas o que dissemos, mas o modo como fomos até ela. Que o Senhor sustente a nossa equipe neste trimestre e faça da nossa sala a porta de entrada da casa do Pai.</p>
+        <p class="sign">Cristiano Pesset — Pastor Presidente da Segunda Igreja Batista de Rondonópolis/MT</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>PALAVRA DA LÍDER DO MINISTÉRIO INFANTIL — 1º TRIMESTRE DE 2027</h3>
+      <div class="letter">
+        <p>Este trimestre exige uma equipe alinhada, não apenas disponível. São três temas que se sustentam: gratidão e esperança em janeiro, a igreja em fevereiro, a morte e ressurreição de Jesus em março. Nenhum deles se explica sozinho. Uma criança que não aprendeu a agradecer dificilmente se encantará com a igreja; uma criança que não sabe que pertence não entenderá por que a cruz importa para ela. Prepare cada encontro com o anterior na memória e o seguinte no horizonte.</p>
+        <p>Peço três compromissos concretos para os próximos três meses. O primeiro é a leitura antecipada: leia o plano da aula na semana anterior, nunca no momento de entrar na sala. O segundo é a presença: chegue quinze minutos antes, com o material separado e o nome das crianças do dia na cabeça. O terceiro é a continuidade: quando uma criança faltar, note; quando voltar, diga que sentiu falta. É isso que transforma um trimestre em memória. Conto com cada um, e agradeço por cada um.</p>
+        <p class="sign">Thalita Santos do Reis — Líder do Ministério Infantil da Segunda Igreja Batista de Rondonópolis/MT</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA INTRODUÇÃO -->
+  <section id="tab-introducao" class="panel-view" hidden>
+    <h2 class="section-title">Introdução</h2>
+    <p class="section-sub">Origem do tema e objetivo do mês.</p>
+    <div class="cards-2" style="margin-bottom:14px">
+      <div class="summary-card"><div class="big">14 encontros</div><div class="cap">para a faixa de 3 a 5 anos</div></div>
+      <div class="summary-card"><div class="big">8 encontros</div><div class="cap">para a faixa de 6 a 10 anos</div></div>
+      <div class="summary-card"><div class="big">4 itens em duas versões</div><div class="cap">quebra-gelo, história, aplicação e atividade</div></div>
+    </div>
+    <div class="card">
+      <p style="font-size:16px;line-height:1.6;margin:0 0 14px"><strong>Origem do tema:</strong> "Um ano com Deus: gratidão e esperança" é o tema deste mês, com quatro textos-base: Salmo 100, Deuteronômio 8.2-5, Lamentações 3.21-26 e Salmo 121. O percurso segue a ordem das Escrituras: primeiro o cântico de gratidão que abre o ano pelas portas do templo; depois a memória do deserto, onde nada faltou por quarenta anos; em seguida as misericórdias que se renovam cada manhã, mesmo depois da cidade destruída; e, por fim, o Guarda de Israel, que não dorme nem dormita. Janeiro é o mês em que a igreja recomeça, e este é o primeiro plano de 2027 — também o primeiro no formato unificado, com uma aula por data para as duas faixas etárias.</p>
+      <p style="font-size:16px;line-height:1.6;margin:0"><strong>Objetivo do mês:</strong> ensinar às crianças que gratidão olha para trás e esperança olha para frente, e que as duas nascem da confiança em Deus, não das circunstâncias. O Salmo 100 abre o ano com "obrigado" antes de qualquer pedido; Deuteronômio 8 ensina a lembrar; Lamentações 3 mostra que a fidelidade de Deus se renova mesmo depois da noite mais difícil; e o Salmo 121 apresenta o guarda que não dorme. Ao final do mês, espera-se que cada criança saiba dizer, com as próprias palavras, uma coisa pela qual agradece do ano que passou e uma coisa que espera de Deus em 2027.</p>
+    </div>
+  </section>
+
+  <!-- ABA ORIENTAÇÕES -->
+  <section id="tab-orientacoes" class="panel-view" hidden>
+    <h2 class="section-title">Orientações</h2>
+    <p class="section-sub">Preparação, uso do documento e avaliação do piloto.</p>
+    <div class="card letter">
+      <p><strong>Prepare o ambiente:</strong> organize a sala antes da chegada das crianças e separe os materiais de cada aula. O mês usa material simples e barato: papel cartão e cartolina, cola, tesoura sem ponta, lápis de cor, canetinhas, adesivos, algodão, rolinhos de papel higiênico, copos de papel, feijão, algodão, pedrinhas, tinta guache, barbante, papel crepom e massinha.</p>
+      <p><strong>Como usar este documento:</strong> cada aula traz uma versão para 3 a 5 anos e outra para 6 a 10 anos dos quatro itens que mudam. Leia sempre a versão dos menores primeiro, mesmo que você trabalhe com a turma maior. Ela mostra o que já foi construído e o que você vai aprofundar.</p>
+      <p><strong>Gestão do tempo:</strong> o total de cada aula fica entre 30 e 45 minutos. Para turmas agitadas ou horários curtos, reduza a história para 12 minutos e a atividade para 8.</p>
+      <p><strong>Bíblia sempre aberta:</strong> leia o texto na ARC durante a história. Ensine as crianças a localizar os versículos na própria Bíblia.</p>
+      <p><strong>Oração participativa:</strong> não transforme a oração em monólogo. Deixe cada criança dizer uma frase, um nome ou um agradecimento. É assim que a criança aprende a orar.</p>
+      <p><strong>Domingos à noite:</strong> os cinco encontros de domingo à noite são exclusivos da faixa de 3 a 5 anos e funcionam como retomada. Não avance conteúdo novo neles. Repita a história da manhã com outra linguagem, invista mais tempo na atividade e no afeto.</p>
+    </div>
+
+  </section>
+
+  <!-- ABA CONCLUSÃO -->
+  <section id="tab-conclusao" class="panel-view" hidden>
+    <h2 class="section-title">Conclusão</h2>
+    <p class="section-sub">Fechamento do mês e envio ao time.</p>
+    <div class="card letter">
+      <p>Neste mês de janeiro, ensinaremos que começar o ano com Deus é começar com gratidão e com esperança. O Salmo 100 abre as portas com obrigado. Deuteronômio 8 ensina a lembrar do deserto, onde nada faltou. Lamentações 3 mostra que as misericórdias se renovam cada manhã, mesmo depois da noite mais difícil. E o Salmo 121 apresenta o Guarda de Israel, que não dorme nem dormita.</p>
+      <p>As crianças aprenderão que gratidão não é fingir que foi tudo fácil, e que esperança não é achar que será tudo fácil. Gratidão é reconhecer a mão de Deus no que passou; esperança é confiar na mão de Deus no que vem.</p>
+      <p>Este é também o primeiro plano no formato unificado com camadas. Se ele funcionar na prática, o modelo seguirá para os demais meses de 2027. Por isso, o retorno de cada voluntário neste mês é especialmente importante.</p>
+      <p>Cada voluntário é um instrumento de Deus para que este mês seja cheio de vida, significado e transformação. Que o Senhor continue renovando suas forças e enchendo seus corações de alegria, e que tudo o que foi semeado com amor produza frutos duradouros nas famílias da nossa igreja.</p>
+      <p>Rondonópolis/MT, dezembro de 2026.</p>
+    </div>
+  </section>
+</main>
+
+<button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo">↑ Topo</button>
+
+<footer class="site-footer">
+  <div class="wrap row">
+    <span>Segunda Igreja Batista de Rondonópolis · Ministério Infantil · Janeiro 2027</span>
+    <button type="button" class="btn ghost" id="printLesson">Imprimir esta aula</button>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- DADOS ---------- */
+
+  var AULAS = [
+    {
+      n:1, data:"03/01", dia:"Domingo", turno:"manhã", selo:"ambos",
+      titulo:"A primeira palavra do ano é obrigado", ref:"Salmo 100.1-5",
+      apoio:"Salmo 103.2 (ARC); 1 Tessalonicenses 5.18 (ARC); Filipenses 4.6 (ARC)",
+      mensagem:"O Salmo 100 convida o povo de Deus a entrar na presença dele pela porta da gratidão. Antes de pedir qualquer coisa para o ano que começa, somos convidados a agradecer pelo que já recebemos. Gratidão não é fingir que o ano passado foi fácil: é reconhecer que Deus esteve presente em tudo.",
+      objetivos:"Conhecimento: saber que o Salmo 100 é um cântico de gratidão e que a gratidão abre o ano. Atitude: começar o ano com o coração agradecido, e não apenas com pedidos. Prática: agradecer a Deus por três coisas específicas ao longo da semana.",
+      quebra:{
+        t3:"\"A caixa das coisas boas\" (5 min). O professor traz uma caixa fechada e diz que dentro estão coisas boas que aconteceram no ano passado. Cada criança diz uma coisa boa que viveu. Depois o professor abre a caixa e mostra desenhos simples (família, comida, brinquedo, igreja). Conversar: Deus nos deu muitas coisas boas.",
+        t6:"\"Três coisas, uma delas de graça\" (5 min). Cada criança escreve três coisas pelas quais agradece do ano que passou, com uma regra: uma delas não pode ter sido comprada. Comparar as respostas e conversar sobre a diferença entre presente e conquista."
+      },
+      historia:{
+        t3:"O Salmo 100 é um cântico que o povo de Deus cantava quando ia visitar a casa de Deus. Imagine a fila de gente chegando, com crianças no colo, todos cantando. A música dizia assim: \"Entrem pelas portas dando graças! Cantem e digam obrigado!\" Quando entravam, eles diziam: \"Deus nos fez. Nós somos dele. Ele cuida de nós como um pastor cuida das ovelhas.\" E terminavam dizendo: \"Deus é bom, e o amor dele não acaba nunca.\" Esse é um bom cântico para o começo do ano: antes de pedir, agradecer.",
+        t6:"O Salmo 100 é curto, mas tem uma estrutura bem clara. Nos versículos 1 e 2 vem o convite: celebrar, servir com alegria, apresentar-se com cântico. No versículo 3 vem o motivo: \"Sabei que o Senhor é Deus; foi ele quem nos fez, e não nós a nós mesmos.\" No versículo 4 vem a ação: \"Entrai pelas portas dele com gratidão e nos átrios com louvor.\" E no versículo 5 vem o fundamento de tudo: \"Porque o Senhor é bom, e a sua misericórdia dura para sempre.\" A palavra traduzida por misericórdia aqui é chesed, que significa o amor leal de Deus, aquele amor que não desiste. Perguntar à turma: o salmo começa com um convite e termina com um motivo. Por que será que a gratidão precisa de um motivo?"
+      },
+      aplicacao:{
+        t3:"A gente costuma começar o ano pedindo. Este ano vamos começar agradecendo. Antes de dormir, cada criança pode dizer \"Obrigado, Deus, por...\" e completar com uma coisa do dia. Perguntar: \"Qual foi a coisa boa de hoje?\"",
+        t6:"Existe diferença entre gratidão e reclamação. A reclamação olha para o que falta; a gratidão olha para o que já foi dado. Proposta da semana: cada vez que a criança perceber que vai reclamar de algo, ela troca a frase por um agradecimento. Perguntar: \"Do que você mais reclama? O que existe de bom nessa mesma situação?\""
+      },
+      atividade:{
+        t3:"\"A porta da gratidão\" (10 a 15 min). Cada criança recebe uma porta de papel que abre. Dentro dela, cola corações com desenhos ou palavras do que agradece. Passo a passo: dobrar o papel em formato de porta, recortar a abertura, desenhar ou colar os agradecimentos dentro, decorar a frente.",
+        t6:"\"O Salmo 100 com as minhas palavras\" (10 a 15 min). Cada criança reescreve o salmo com palavras próprias, em forma de oração, e monta um cartaz. Passo a passo: ler o salmo juntos, trocar as palavras difíceis por palavras conhecidas, escrever a versão pessoal, decorar e apresentar à turma."
+      },
+      materiais:["Papel cartão","Cola","Lápis de cor","Adesivos","Papel sulfite ou cartolina","Canetas"],
+      musica:"A critério do orientador.",
+      oracao:"Cada criança completa em voz alta \"Obrigado, Deus, por...\". Juntos: \"Senhor, obrigado por tudo o que recebemos no ano que passou. Queremos começar este ano agradecendo. Amém.\"",
+      professor:"O Salmo 100 é um hino de ação de graças, provavelmente cantado na entrada do templo — daí as expressões \"portas\" e \"átrios\". A palavra \"misericórdia\" traduz o hebraico chesed, que descreve o amor leal e fiel de Deus à sua aliança. O salmo termina olhando para o futuro: a fidelidade de Deus vai \"de geração em geração\"."
+    },
+    {
+      n:2, data:"03/01", dia:"Domingo", turno:"noite", selo:"3-5",
+      titulo:"Obrigado, Deus, por este ano novo", ref:"Salmo 100.1-2",
+      apoio:"Salmo 100.4-5 (ARC); Salmo 103.2 (ARC)",
+      mensagem:"O ano novo é uma página em branco. Antes de escrever nela qualquer pedido, podemos escrever \"obrigado\". Deus foi bom no ano que passou e continua bom neste ano que começa. Começar agradecendo muda o jeito de olhar para o ano inteiro.",
+      objetivos:"Conhecimento: saber que podemos agradecer a Deus no começo do ano. Atitude: alegrar-se com o ano novo sem medo. Prática: dizer uma frase de gratidão a Deus todos os dias desta semana.",
+      quebra:{
+        t3:"\"A folha em branco\" (5 min). Mostrar uma folha em branco e uma folha cheia de desenhos. Explicar: a folha cheia é o ano que passou; a branca é o ano que começa. Perguntar o que queremos colocar na folha nova. A primeira coisa será \"obrigado\"."
+      },
+      historia:{
+        t3:"O povo de Deus cantava o Salmo 100 quando ia à casa de Deus. \"Celebrai com júbilo ao Senhor, todas as terras. Servi ao Senhor com alegria.\" Explicar que \"júbilo\" é alegria muito grande, daquelas que fazem a gente pular. Deus gosta de nos ver alegres e agradecidos. Cantar o versículo com a turma, batendo palmas no ritmo."
+      },
+      aplicacao:{
+        t3:"O ano novo pode dar um pouco de medo: escola nova, professora nova, turma nova. Mas Deus já está lá. Podemos entrar no ano com um \"obrigado\" na boca, em vez de um \"e agora?\". Perguntar: \"O que você quer agradecer a Deus hoje?\""
+      },
+      atividade:{
+        t3:"\"Meu calendário do obrigado\" (8 a 10 min). Cada criança decora um cartão com sete quadradinhos, um para cada dia da semana, e cola um adesivo ou faz um risco a cada dia que agradecer em casa. Passo a passo: dividir o cartão em sete partes, numerar os dias, decorar, explicar em casa como usar."
+      },
+      materiais:["Cartolina","Canetas","Adesivos"],
+      musica:"A critério do orientador.",
+      oracao:"\"Deus, obrigado por este ano novo. Obrigado por tudo o que o Senhor fez no ano passado. Quero começar o ano agradecendo. Amém.\" Cada criança repete uma frase.",
+      professor:"Esta aula retoma o Salmo 100 da manhã com outra linguagem. O domingo à noite, na faixa de 3 a 5 anos, funciona como segundo encontro do mesmo tema: menos conteúdo novo, mais repetição e afeto. Repetir a mesma ideia em duas linguagens diferentes é o que fixa o aprendizado nessa idade."
+    },
+    {
+      n:3, data:"06/01", dia:"Quarta", turno:"noite", selo:"ambos",
+      titulo:"Nós somos dele", ref:"Salmo 100.2-3",
+      apoio:"Salmo 100.4-5 (ARC); Isaías 43.1 (ARC); 1 Pedro 2.9 (ARC)",
+      mensagem:"A gratidão do Salmo 100 nasce de uma certeza: nós pertencemos a Deus. Ele nos fez e nos cuida como um pastor cuida das ovelhas. Quem sabe de quem é serve com alegria, e não com medo. Servir com alegria é a resposta natural de quem se sabe amado.",
+      objetivos:"Conhecimento: saber que Deus nos fez e que somos povo dele. Atitude: servir a Deus com alegria, não por obrigação. Prática: ajudar em casa e na igreja com alegria nesta semana, sem que ninguém peça.",
+      quebra:{
+        t3:"\"De quem é isso?\" (5 min). Mostrar objetos (um sapato, uma mochila, um brinquedo) e perguntar de quem é cada um. Depois dizer: \"E você, de quem é?\" Explicar que somos de Deus, porque foi ele quem nos fez.",
+        t6:"\"Feito por alguém\" (5 min). Perguntar quem fez objetos conhecidos (uma cadeira, um bolo, um desenho). Concluir: quem faz algo sabe para que serve. Deus nos fez e sabe para que existimos. Ler Salmo 100.3 juntos, em voz alta."
+      },
+      historia:{
+        t3:"Diga a frase do salmo bem devagar: \"Sabei que o Senhor é Deus. Foi ele quem nos fez.\" Usar gestos: apontar para cima em \"Senhor\", apontar para si em \"nos fez\". Explicar a imagem do pastor: \"somos ovelhas do seu pasto\" — o pastor conhece cada ovelha, dá nome, cuida, defende. Jesus é o bom pastor.",
+        t6:"Explicar o versículo 3 em partes. \"Sabei\" é um chamado a ter certeza, não a achar. \"O Senhor é Deus\" afirma que ele é o único. \"Foi ele quem nos fez, e não nós a nós mesmos\" corrige uma inversão: não somos produto do acaso nem donos de nós mesmos. \"Somos povo seu e ovelhas do seu pasto\" traz duas imagens: povo, que fala de pertencimento, e ovelha, que fala de cuidado. Perguntar: qual é a diferença entre servir por medo e servir com alegria?"
+      },
+      aplicacao:{
+        t3:"Servir é ajudar. Ajudar a guardar os brinquedos, ajudar a mamãe, dar a mão a um amigo. Quem sabe que é amado por Deus ajuda com alegria, e não resmungando.",
+        t6:"Servir com alegria é diferente de servir reclamando. Perguntar: \"Você já ajudou alguém reclamando? Como foi?\" Propor a semana do serviço alegre: escolher uma tarefa em casa e fazer sem que ninguém peça."
+      },
+      atividade:{
+        t3:"\"Ovelhinha do meu nome\" (10 a 15 min). Cada criança cola algodão numa ovelhinha de papel e o professor escreve o nome dela embaixo. Conversar: o pastor conhece cada ovelha pelo nome.",
+        t6:"\"Crachá do povo de Deus\" (10 a 15 min). Cada criança monta um crachá com o próprio nome e a frase \"Sou de Deus\", e escreve atrás três formas de servir nesta semana."
+      },
+      materiais:["Papel","Algodão","Cola","Canetinha","Cartolina","Barbante","Canetas"],
+      musica:"A critério do orientador.",
+      oracao:"\"Senhor, obrigado porque o Senhor me fez e eu sou seu. Quero servir com alegria, em casa e na igreja. Amém.\" Cada criança diz uma forma de servir.",
+      professor:"A imagem de \"ovelhas do seu pasto\" (Salmo 100.3) vem do mundo pastoril de Israel e aparece em outros salmos (23; 95.7). Isaías 43.1 reforça a mesma ideia: \"Eu te formei, tu és meu\". No Novo Testamento, Jesus se apresenta como o bom pastor (João 10.11-14)."
+    },
+    {
+      n:4, data:"10/01", dia:"Domingo", turno:"manhã", selo:"ambos",
+      titulo:"Ele não deixou faltar nada", ref:"Deuteronômio 8.2-5",
+      apoio:"Deuteronômio 8.3-4 (ARC); Salmo 78.24 (ARC); Mateus 4.4 (ARC)",
+      mensagem:"Antes de entrar na terra prometida, Moisés mandou o povo lembrar do caminho do deserto. Foram quarenta anos, e nada faltou: o maná todos os dias, a roupa que não se gastou, o pé que não inchou. Lembrar do cuidado de Deus no passado é o que nos dá coragem para o futuro.",
+      objetivos:"Conhecimento: saber que Deus sustentou Israel no deserto por quarenta anos. Atitude: confiar que Deus vai cuidar também neste ano. Prática: lembrar em voz alta de uma vez em que Deus cuidou de você.",
+      quebra:{
+        t3:"\"O caminho comprido\" (5 min). Esticar um barbante ou fita no chão formando um caminho longo pela sala. Cada criança caminha até o fim. Conversar: o povo de Deus andou muito tempo no deserto, e Deus cuidou deles todos os dias.",
+        t6:"\"O que nunca faltou\" (5 min). Cada criança pensa em algo que nunca faltou em casa (água, comida, um adulto que cuida) e escreve num papel. Compartilhar as respostas. Introduzir: no deserto, o povo de Deus viu isso todos os dias."
+      },
+      historia:{
+        t3:"O povo de Deus estava caminhando no deserto, um lugar de areia, sol forte e pouca comida. Eles andaram muito, muito tempo. Será que faltou comida? Não! Todos os dias, de manhã, aparecia no chão um pãozinho chamado maná. Todos os dias. E a roupa deles não rasgou, e o pé deles não machucou. Deus cuidou de cada detalhe, todos os dias. Moisés disse: \"Lembrem de tudo o que Deus fez!\"",
+        t6:"O povo estava acampado nas planícies de Moabe, prestes a entrar em Canaã, depois de quarenta anos de deserto. Moisés faz um discurso de despedida e começa pedindo memória: \"E te lembrarás de todo o caminho pelo qual o Senhor teu Deus te tem guiado.\" Ele explica três coisas que Deus fez: humilhou, tirando a autossuficiência; provou, revelando o coração; e sustentou, dando o maná. E acrescenta dois detalhes que passam despercebidos: \"nunca se gastou o teu vestido, e o teu pé não se inchou\". Perguntar: por que Moisés insiste tanto na memória, justo antes de uma conquista?"
+      },
+      aplicacao:{
+        t3:"Quando a gente esquece, fica com medo. Quando lembra, fica corajoso. Perguntar: \"Quem já cuidou de você quando você estava com medo?\" Deus cuidou antes, e vai cuidar de novo.",
+        t6:"A memória é uma ferramenta espiritual. Quem esquece o que Deus fez começa a achar que foi sorte ou mérito. Propor o diário de três linhas: uma vez por dia, anotar algo que Deus fez. No fim do mês, ler tudo de uma vez."
+      },
+      atividade:{
+        t3:"\"O pote do maná\" (10 a 15 min). Cada criança decora um potinho de papel e coloca dentro bolinhas de papel representando o maná. Escrever, com ajuda: \"Deus não deixou faltar\".",
+        t6:"\"Linha do tempo do cuidado\" (10 a 15 min). Cada criança desenha uma linha e marca três momentos em que Deus cuidou dela, com data aproximada e uma frase em cada ponto."
+      },
+      materiais:["Barbante ou fita","Papel","Lápis","Copo de papel","Papel crepom ou jornal","Cola","Canetinha","Canetas","Lápis de cor"],
+      musica:"A critério do orientador.",
+      oracao:"\"Deus, obrigado porque o Senhor cuidou de nós até aqui. Obrigado pelo que não faltou. Ajuda-nos a confiar no Senhor neste ano. Amém.\" Cada criança agradece por algo que não faltou.",
+      professor:"Deuteronômio 8 faz parte do discurso de despedida de Moisés nas planícies de Moabe. O maná era recolhido diariamente e não podia ser guardado para o dia seguinte, o que ensinava dependência (Êxodo 16). A menção ao vestido e ao pé mostra um cuidado que durou quarenta anos. O versículo 3 é citado por Jesus no deserto (Mateus 4.4)."
+    },
+    {
+      n:5, data:"10/01", dia:"Domingo", turno:"noite", selo:"3-5",
+      titulo:"Todos os dias, Deus cuidou", ref:"Deuteronômio 8.2-3",
+      apoio:"Deuteronômio 8.4 (ARC); Salmo 23.1 (ARC)",
+      mensagem:"No deserto, Deus deu pão todos os dias ao seu povo. Ele fez isso por quarenta anos, sem falhar um único dia. Deus não esquece de ninguém, e todos os dias cuida de nós também.",
+      objetivos:"Conhecimento: saber que Deus deu o maná ao povo no deserto. Atitude: confiar no cuidado de Deus a cada dia. Prática: agradecer a Deus pelo alimento antes de comer.",
+      quebra:{
+        t3:"\"O que aparece todo dia\" (5 min). Perguntar o que aparece todos os dias: o sol, a noite, o café da manhã. Conversar sobre como o povo do deserto acordava e encontrava pão no chão todos os dias."
+      },
+      historia:{
+        t3:"Contar o maná com detalhes concretos. Acordar cedo, sair da tenda, o chão branquinho como geada, juntar, moer, fazer bolo. Deus dava só o de hoje; se guardassem para o dia seguinte, estragava. Cada dia, de novo. Explicar que Deus gosta de cuidar de nós cada dia, e não só de vez em quando."
+      },
+      aplicacao:{
+        t3:"Agradecer antes de comer ganha outro sentido quando lembramos do maná. Propor que cada criança diga, antes do lanche, uma frase de gratidão pelo alimento."
+      },
+      atividade:{
+        t3:"\"Cesta do pão de cada dia\" (8 a 10 min). Cestinha de papel com pãezinhos feitos de massa de modelar ou papel crepom."
+      },
+      materiais:["Papel","Cola","Massinha ou papel crepom"],
+      musica:"A critério do orientador.",
+      oracao:"Roda de gratidão; cada criança agradece pelo alimento. Juntos: \"Obrigado, Deus, porque o Senhor não esquece de nós. Amém.\"",
+      professor:"O maná aparecia com o orvalho, antes do sol esquentar (Êxodo 16.13-21). Era moído e assado. A regra de não guardar para o dia seguinte, com exceção do sábado, ensinava o povo a confiar no cuidado diário de Deus."
+    },
+    {
+      n:6, data:"13/01", dia:"Quarta", turno:"noite", selo:"ambos",
+      titulo:"Não te esqueças do caminho", ref:"Deuteronômio 8.2-5",
+      apoio:"Deuteronômio 8.11-18 (ARC); Salmo 103.2 (ARC)",
+      mensagem:"Moisés avisa que o perigo maior não é o deserto, e sim a fartura. Quando tudo vai bem, a gente tende a dizer \"eu conquistei\". Lembrar evita dois erros: achar que foi só mérito nosso e achar que Deus nos abandonou quando foi difícil. A memória protege a fé.",
+      objetivos:"Conhecimento: entender o alerta de Moisés contra o esquecimento. Atitude: cultivar memória e gratidão, tanto na fartura quanto na falta. Prática: criar um registro semanal do que Deus fez.",
+      quebra:{
+        t3:"\"Quem lembra?\" (5 min). Perguntar quem lembra o que comeu no café da manhã de ontem. E de anteontem? Mostrar como a gente esquece fácil. Por isso o povo de Deus fazia marcos, para não esquecer.",
+        t6:"\"Quem fez o quê?\" (5 min). Contar uma pequena conquista pessoal e perguntar quem ajudou. Concluir: sempre tem alguém por trás. Deuteronômio 8 alerta justamente contra a frase \"a minha força e o poder da minha mão me adquiriu esta riqueza\"."
+      },
+      historia:{
+        t3:"Moisés era o líder do povo. Antes de morrer, ele disse: \"Não esqueçam!\" E contou de novo tudo o que Deus fez. Quando a gente lembra, fica mais corajoso. Quando esquece, fica medroso e reclamão.",
+        t6:"O texto tem duas partes. Na primeira (v. 2 a 5), Moisés manda lembrar do deserto: a falta, a prova, o maná. Na segunda (v. 11 a 18), ele avisa: \"Guarda-te, que não te esqueças do Senhor teu Deus.\" E descreve o cenário do perigo: casas boas, poços, vinhas, ouro e prata multiplicados. Nesse cenário, o coração diz: \"A minha força e o poder da minha mão me adquiriu esta riqueza.\" Moisés responde antes que a frase seja dita: \"Antes te lembrarás do Senhor teu Deus, porque ele é quem te dá força para adquirires riqueza.\" Perguntar: por que é mais fácil esquecer de Deus na fartura do que na falta?"
+      },
+      aplicacao:{
+        t3:"Fazer um marco é deixar uma lembrança. Podemos fazer um desenho ou um cartaz das coisas boas que Deus fez e colocar no quarto, para lembrar todos os dias.",
+        t6:"Proposta do mural dos marcos. Em família, escolher um lugar da casa e escrever ali uma frase por semana sobre algo que Deus fez. Ler em voz alta no fim do mês."
+      },
+      atividade:{
+        t3:"\"Pedra da memória\" (10 a 15 min). Cada criança pinta uma pedrinha e desenha nela um símbolo: coração, cruz, sol. Explicar que no tempo da Bíblia o povo levantava pedras para lembrar.",
+        t6:"\"Diário do deserto e da fartura\" (10 a 15 min). Folha dividida em duas colunas: \"quando faltou\" e \"quando sobrou\". Em cada lado, a criança escreve uma situação e o que aprendeu sobre Deus."
+      },
+      materiais:["Pedrinhas","Tinta guache ou canetinha permanente (uso do professor)","Papel","Canetas","Cartolina"],
+      musica:"A critério do orientador.",
+      oracao:"Agradecer por uma fase difícil e por uma fase boa. Juntos: \"Senhor, não deixa a gente esquecer o que o Senhor fez. Amém.\"",
+      professor:"Deuteronômio 8.11-18 é um dos textos mais diretos da Bíblia sobre o perigo da prosperidade. A expressão \"teu coração se eleve\" descreve orgulho. No Antigo Testamento, os marcos de pedra eram memória coletiva (Gênesis 28.18; Josué 4.1-9)."
+    },
+    {
+      n:7, data:"17/01", dia:"Domingo", turno:"manhã", selo:"ambos",
+      titulo:"De manhã, tudo de novo", ref:"Lamentações 3.21-26",
+      apoio:"Lamentações 3.22-23 (ARC); Salmo 30.5 (ARC); 2 Coríntios 4.16 (ARC)",
+      mensagem:"Jeremias escreveu esse texto olhando para uma cidade destruída. No meio da dor, ele não fingiu que estava tudo bem: ele decidiu trazer à memória o que dá esperança. As misericórdias de Deus não acabam, porque se renovam cada manhã. Esperança bíblica não é negar a dor: é confiar em Deus dentro dela.",
+      objetivos:"Conhecimento: saber que o texto foi escrito em meio ao sofrimento e anuncia renovação. Atitude: esperança que nasce da memória, sem negar a dor. Prática: encontrar, a cada manhã, um motivo de esperança.",
+      quebra:{
+        t3:"\"A planta que volta\" (5 min). Mostrar uma planta ou uma muda e falar sobre como, mesmo quando parece seca, ela brota de novo com água. Concluir: Deus faz o novo acontecer.",
+        t6:"\"A foto e a janela\" (5 min). Mostrar a imagem de algo destruído e a imagem de uma janela aberta. Perguntar: dá para olhar para as duas ao mesmo tempo? Jeremias olhou para a cidade destruída e para a fidelidade de Deus, e as duas coisas eram verdade."
+      },
+      historia:{
+        t3:"O profeta Jeremias viu a cidade dele ser destruída. Ele ficou muito triste e chorou muito. O livro se chama Lamentações, que quer dizer choros. Mas, no meio da tristeza, ele lembrou de uma coisa: \"O amor de Deus não acaba. Todo dia de manhã ele começa de novo. Deus é fiel.\" E ele decidiu esperar em Deus.",
+        t6:"Jerusalém foi destruída pelos babilônios em 586 a.C. Lamentações é um livro de cinco poemas de luto. O capítulo 3 fica no centro do livro e é o ponto de virada: depois de descrever a dor com imagens fortes, o profeta escreve \"Quero trazer à memória o que me pode dar esperança\". A palavra traduzida por misericórdias aqui é rachamim, ligada à ideia de compaixão profunda, de entranhas que se comovem. E a expressão \"renovam-se cada manhã\" mostra que a fidelidade de Deus não é um estoque que se esgota: é provisão diária. Perguntar: por que a esperança do profeta não é \"vai dar tudo certo\", mas \"Deus continua fiel\"?"
+      },
+      aplicacao:{
+        t3:"Quando a gente está triste, não precisa fingir que está feliz. Podemos contar a Deus. E depois lembrar das coisas boas que ele já fez. A tristeza pode ficar menor quando a gente lembra.",
+        t6:"Há duas esperanças falsas: a que nega a dor, dizendo \"está tudo bem\", e a que desiste, dizendo \"nunca vai melhorar\". A esperança bíblica é diferente: olha a dor de frente e ainda assim espera. Propor o exercício \"uma coisa por manhã\": antes de pegar o celular, dizer uma frase de esperança."
+      },
+      atividade:{
+        t3:"\"O sol que nasce de novo\" (10 a 15 min). Cada criança monta um sol de papel com a frase \"O amor de Deus é novo cada manhã\".",
+        t6:"\"Carta para o dia difícil\" (10 a 15 min). Cada criança escreve uma carta curta para si mesma, para ler num dia ruim, lembrando Lamentações 3.22-23."
+      },
+      materiais:["Planta ou muda","Imagens","Cartolina amarela","Prato de papel","Cola","Canetinha","Papel","Canetas","Envelope"],
+      musica:"A critério do orientador.",
+      oracao:"\"Senhor, obrigado porque o Senhor não desiste de nós. Quando a gente estiver triste, ajuda a lembrar que o Senhor é fiel. Amém.\"",
+      professor:"Lamentações foi escrito após a destruição de Jerusalém em 586 a.C. O capítulo 3 é um poema alfabético, organizado em trios de versículos. Lamentações 3.22-23 é um dos textos mais citados do Antigo Testamento sobre a fidelidade de Deus e serviu de base para o hino \"Grande é a Tua Fidelidade\"."
+    },
+    {
+      n:8, data:"17/01", dia:"Domingo", turno:"noite", selo:"3-5",
+      titulo:"O amor de Deus não acaba", ref:"Lamentações 3.22-23",
+      apoio:"Salmo 30.5 (ARC); Salmo 143.8 (ARC)",
+      mensagem:"Jeremias estava triste, mas lembrou que o amor de Deus não tem fim. Todo dia de manhã, Deus começa de novo com a gente. A tristeza não é o fim da história.",
+      objetivos:"Conhecimento: saber que o amor de Deus se renova cada manhã. Atitude: esperar o dia seguinte com confiança. Prática: dizer \"bom dia, Deus\" e agradecer ao acordar.",
+      quebra:{
+        t3:"\"Bom dia\" (5 min). Cada criança diz \"bom dia\" de um jeito diferente: sussurrando, cantando, com gesto. Conversar sobre como a manhã é um presente: depois da noite sempre vem o dia."
+      },
+      historia:{
+        t3:"Contar Jeremias de forma suave. Ele era um profeta que amava sua cidade. A cidade foi destruída e ele chorou muito. Mas ele lembrou de uma coisa boa: o amor de Deus é grande e não acaba, e todo dia ele começa de novo, como o sol que nasce todo dia. Adaptar sem detalhes de violência."
+      },
+      aplicacao:{
+        t3:"Quando a criança acorda triste ou com medo, pode dizer \"Deus, obrigado por este dia novo\". Perguntar: \"Qual é a primeira coisa que você faz quando acorda?\""
+      },
+      atividade:{
+        t3:"\"Janela da manhã\" (8 a 10 min). Cada criança desenha um sol nascendo numa janelinha de papel e escreve, com ajuda, \"O amor de Deus é novo cada manhã\"."
+      },
+      materiais:["Papel","Lápis de cor","Canetinha"],
+      musica:"A critério do orientador.",
+      oracao:"Oração da manhã, com cada criança agradecendo por algo do novo dia.",
+      professor:"Para a faixa de 3 a 5 anos, evite os detalhes da destruição de Jerusalém. Foque na sequência \"noite difícil, manhã nova\", que é concreta e compreensível nessa idade. Lamentações 3.22-23 é a base do hino \"Grande é a Tua Fidelidade\"."
+    },
+    {
+      n:9, data:"20/01", dia:"Quarta", turno:"noite", selo:"ambos",
+      titulo:"A força de quem espera", ref:"Lamentações 3.24-26",
+      apoio:"Lamentações 3.22-23 (ARC); Salmo 27.14 (ARC); Isaías 40.31 (ARC)",
+      mensagem:"Esperar não é ficar parado sem fazer nada. É uma escolha ativa de confiar. O texto diz que é bom esperar em silêncio pelo Senhor. Num mundo que exige tudo na hora, aprender a esperar é um ato de fé.",
+      objetivos:"Conhecimento: entender o que significa esperar em Deus segundo o texto. Atitude: desenvolver paciência confiante. Prática: escolher um pedido e apresentá-lo a Deus todos os dias, sem desistir, durante a semana.",
+      quebra:{
+        t3:"\"A semente\" (5 min). Mostrar uma semente e um broto, ou desenhos dos dois. Perguntar se dá para apressar a planta puxando. Explicar: algumas coisas precisam de tempo e de cuidado.",
+        t6:"\"A pressa\" (5 min). Perguntar o que a gente costuma querer na hora: comida, resposta, brinquedo. Comparar com o tempo de Deus. Ler Lamentações 3.25-26 e perguntar por que esperar em silêncio é difícil."
+      },
+      historia:{
+        t3:"Uma semente na terra não faz barulho. Ela fica quietinha, mas está viva, e cresce devagar. Assim é a esperança: às vezes fica quietinha no coração, e Deus faz crescer. \"Bom é esperar em Deus.\"",
+        t6:"O versículo 24 diz \"A minha porção é o Senhor\". A palavra porção lembra a herança que cada tribo recebia na terra. O profeta está dizendo: mesmo que eu tenha perdido tudo, eu tenho Deus, e isso basta. Depois ele diz \"Bom é o Senhor para os que esperam por ele\" e \"Bom é ter esperança e esperar em silêncio\". O silêncio aqui não é passividade: é confiança que não precisa fazer barulho. Comparar com o Salmo 27.14 e com Isaías 40.31."
+      },
+      aplicacao:{
+        t3:"Esperar é difícil. Esperar a vez, esperar o aniversário, esperar o papai chegar. Mas esperar pode ser com o coração leve, porque Deus está cuidando do tempo certo.",
+        t6:"Duas perguntas práticas: o que você está esperando e como você espera. Propor o pedido da semana: escolher um pedido, apresentar a Deus todos os dias e anotar o que acontece."
+      },
+      atividade:{
+        t3:"\"Meu vasinho de feijão\" (10 a 15 min). Plantar feijão no algodão dentro de um copinho. Explicar que precisa de tempo e cuidado, e que a turma vai acompanhar o crescimento ao longo do mês.",
+        t6:"\"A carta do pedido\" (10 a 15 min). Cada criança escreve um pedido e a data, guarda num envelope lacrado com o versículo Lamentações 3.25 e combina de abrir na Páscoa."
+      },
+      materiais:["Semente ou broto","Copinho","Algodão","Feijão","Água","Papel","Canetas","Envelope"],
+      musica:"A critério do orientador.",
+      oracao:"Apresentar os pedidos em voz alta e pedir a Deus paciência. Juntos: \"Senhor, ensina a gente a esperar. Amém.\"",
+      professor:"\"A minha porção é o Senhor\" ecoa a linguagem da distribuição de terras do livro de Josué: o levita não recebia terra porque sua porção era o Senhor (Números 18.20). \"Esperar em silêncio\" reflete a disciplina da espera diante de Deus, presente também nos Salmos de lamento."
+    },
+    {
+      n:10, data:"24/01", dia:"Domingo", turno:"manhã", selo:"ambos",
+      titulo:"De onde me vem o socorro", ref:"Salmo 121.1-2",
+      apoio:"Salmo 121.3-8 (ARC); Salmo 124.8 (ARC); Jeremias 3.23 (ARC)",
+      mensagem:"O Salmo 121 começa com uma pergunta e uma resposta. A pergunta: de onde vem o socorro? A resposta: do Senhor, que fez o céu e a terra. Quem confia nisso entra no ano novo com esperança, porque o Deus que criou tudo é o mesmo que guarda a vida.",
+      objetivos:"Conhecimento: saber que o socorro do cristão vem de Deus, o Criador. Atitude: confiança em vez de medo diante do futuro. Prática: dizer os versículos 1 e 2 ao acordar, durante a semana.",
+      quebra:{
+        t3:"\"De onde vem a ajuda?\" (5 min). Mostrar situações: uma bolsa pesada, um brinquedo no alto, um tomate que vai cair. Perguntar quem ajuda em cada uma. Depois dizer: existe um ajudador maior, que fez o céu e a terra.",
+        t6:"\"A pergunta do peregrino\" (5 min). Imaginar a viagem a pé até Jerusalém, com montanhas em volta. Perguntar: \"Para onde você olharia se estivesse com medo na estrada?\" Introduzir o salmo como cântico de viagem."
+      },
+      historia:{
+        t3:"O povo de Deus subia uma estrada para ir à casa de Deus. Às vezes era longe e assustador. Então eles cantavam: \"Eu olho para os montes. De onde vem a minha ajuda? A minha ajuda vem de Deus, que fez o céu e a terra!\" Eles não estavam sozinhos na estrada. Deus ia com eles.",
+        t6:"O Salmo 121 é um cântico de romaria, um dos quinze cânticos que os peregrinos entoavam no caminho para Jerusalém. A pergunta do versículo 1 tem fundo real: as estradas da Judeia passavam por montes onde havia risco de assalto e onde ficavam santuários pagãos. O peregrino pergunta \"de onde me virá o socorro?\" e ele mesmo responde: \"O meu socorro vem do Senhor, que fez o céu e a terra.\" A resposta não é um lugar, é uma pessoa. E o argumento é a criação: se Deus fez o céu e a terra, ele pode cuidar da sua estrada."
+      },
+      aplicacao:{
+        t3:"Quando a gente fica com medo, pode lembrar: Deus fez o céu, o sol, o mar, e ele cuida de mim. Perguntar: \"Do que você tem medo?\"",
+        t6:"Identificar os montes de hoje, os medos concretos: prova difícil, mudança de escola, doença na família. Escrever cada medo e, ao lado, a frase \"O meu socorro vem do Senhor\"."
+      },
+      atividade:{
+        t3:"\"Binóculo da fé\" (10 a 15 min). Dois rolinhos de papel higiênico colados; a criança olha por eles e diz \"Eu vejo o cuidado de Deus\".",
+        t6:"\"Cantinho do socorro\" (10 a 15 min). Cada criança cria um cartão pequeno com Salmo 121.1-2 para colar no espelho ou na mochila, com um desenho de montanha."
+      },
+      materiais:["Objetos do cotidiano","Rolinhos de papel higiênico","Cola","Canetinha","Cartolina","Canetas","Lápis de cor"],
+      musica:"A critério do orientador.",
+      oracao:"Cada criança apresenta um medo; juntos, orar o Salmo 121.1-2.",
+      professor:"Os Salmos 120 a 134 são chamados de cânticos de romaria ou cânticos dos degraus, cantados pelos peregrinos a caminho de Jerusalém. A expressão \"que fez o céu e a terra\" é uma fórmula de louvor que aparece em vários salmos e reforça o poder de Deus sobre tudo."
+    },
+    {
+      n:11, data:"24/01", dia:"Domingo", turno:"noite", selo:"3-5",
+      titulo:"Deus me guarda", ref:"Salmo 121.5-8",
+      apoio:"Salmo 121.1-2 (ARC); Salmo 4.8 (ARC)",
+      mensagem:"Deus guarda o seu povo de dia e de noite. O sol não faz mal de dia, a lua não faz mal de noite. Ele guarda a nossa entrada e a nossa saída, desde agora e para sempre.",
+      objetivos:"Conhecimento: saber que Deus guarda de dia e de noite. Atitude: dormir em paz, sem medo. Prática: orar uma frase antes de dormir todos os dias.",
+      quebra:{
+        t3:"\"Dia e noite\" (5 min). Mostrar imagens de sol e de lua e perguntar o que fazemos de dia e o que fazemos de noite. Conversar: Deus não dorme, nem de dia nem de noite."
+      },
+      historia:{
+        t3:"Usar gestos. Braços abertos para \"Deus é a tua sombra\", mão sobre a cabeça para \"ele te guarda\". Explicar \"entrada e saída\" como tudo o que a gente faz: sair de casa, voltar para casa. Deus guarda o começo e o fim do dia."
+      },
+      aplicacao:{
+        t3:"Medo do escuro, medo de ficar sozinho. Lembrar: Deus fica acordado. Esta aula é feita para a hora de dormir."
+      },
+      atividade:{
+        t3:"\"Estrela do boa noite\" (8 a 10 min). Estrela de papel para colar na porta do quarto com a frase \"Deus me guarda de dia e de noite\"."
+      },
+      materiais:["Imagens de sol e lua","Cartolina","Cola","Canetinha"],
+      musica:"A critério do orientador.",
+      oracao:"Cada criança agradece pelo dia e pede proteção para a noite.",
+      professor:"O Salmo 121.6 usa a expressão \"o sol não te ferirá de dia, nem a lua de noite\", uma forma hebraica de dizer \"em nenhum momento\". A frase \"guarda a tua entrada e a tua saída\" abrange a totalidade da vida e aparece também em Deuteronômio 28.6."
+    },
+    {
+      n:12, data:"27/01", dia:"Quarta", turno:"noite", selo:"ambos",
+      titulo:"Ele não dorme", ref:"Salmo 121.3-6",
+      apoio:"Salmo 121.7-8 (ARC); Salmo 4.8 (ARC); 1 Pedro 5.7 (ARC)",
+      mensagem:"O Salmo 121 repete a palavra guardar seis vezes. O guarda de Israel não dormita nem dorme. Diferente dos sentinelas humanos, que se cansam, Deus não perde um instante de atenção. Podemos entregar a ele o que nos preocupa.",
+      objetivos:"Conhecimento: identificar a repetição da palavra guardar no salmo e seu significado. Atitude: confiar num cuidado que não falha. Prática: entregar a Deus uma preocupação concreta e deixar de carregá-la.",
+      quebra:{
+        t3:"\"O vigia\" (5 min). Brincar de vigia: uma criança fica de olhos abertos enquanto as outras fazem caretas; quem piscar sai. Conversar sobre como é difícil ficar acordado.",
+        t6:"\"Contando as vezes\" (5 min). Ler o salmo inteiro e contar quantas vezes aparece a palavra guardar. Comparar as respostas e conversar: por que repetir tanto? No hebraico, repetição é uma forma de ênfase."
+      },
+      historia:{
+        t3:"No tempo da Bíblia, as cidades tinham vigias: homens que ficavam no alto do muro olhando para longe, de dia e de noite. Eles precisavam ficar acordados, mas ficavam cansados. Deus é diferente: ele nunca fica cansado e nunca dorme. Ele cuida de você o tempo todo.",
+        t6:"O salmo usa uma palavra-chave, shamar, guardar, seis vezes. O versículo 4 é o coração do salmo: \"Eis que não dormitará nem dormirá o guarda de Israel.\" A comparação é com os sentinelas das cidades, que precisavam dormir em turnos. A aplicação é direta: se até um vigia humano, que se cansa, protege uma cidade, quanto mais o Deus que não se cansa. Depois o salmo usa a imagem da sombra à direita: quem caminha no deserto sabe o valor de uma sombra."
+      },
+      aplicacao:{
+        t3:"Quando você estiver com medo à noite, pode lembrar: o vigia está acordado. Deus não está dormindo.",
+        t6:"Em vez de dizer \"Deus está cuidando\", o salmo diz \"Deus não dorme\". É mais forte. Escolher uma preocupação, escrever numa folha, dobrar e guardar num envelope como sinal de que foi entregue."
+      },
+      atividade:{
+        t3:"\"Muralha do vigia\" (10 a 15 min). Montar uma muralha com caixas ou blocos e colocar um bonequinho no alto. Conversar sobre o cuidado.",
+        t6:"\"Os seis guardares\" (10 a 15 min). Em uma folha, escrever as ocorrências da palavra guardar no salmo, cada uma dentro de uma nuvem, e ilustrar cada uma."
+      },
+      materiais:["Blocos ou caixas","Bonequinho","Papel","Canetas","Lápis de cor","Envelope"],
+      musica:"A critério do orientador.",
+      oracao:"Entregar as preocupações. \"Senhor, o Senhor não dorme. Eu posso descansar. Amém.\"",
+      professor:"O verbo hebraico shamar aparece seis vezes no Salmo 121, nos versículos 3, 4, 5, 7 e 8. A imagem do vigia noturno e do guarda da cidade era conhecida do povo (2 Samuel 18.24-27; Isaías 62.6). A \"sombra à tua direita\" remete ao calor do deserto, que pode ser fatal."
+    },
+    {
+      n:13, data:"31/01", dia:"Domingo", turno:"manhã", selo:"ambos",
+      titulo:"Um ano com Deus", ref:"Salmo 100 e Salmo 121",
+      apoio:"Lamentações 3.22-23 (ARC); Deuteronômio 8.2 (ARC); Filipenses 3.13-14 (ARC)",
+      mensagem:"O mês inteiro nos ensinou duas coisas: olhar para trás com gratidão e olhar para frente com esperança. Hoje fechamos o mês com um compromisso. Este ano não será apenas mais um ano: será um ano com Deus.",
+      objetivos:"Conhecimento: recapitular os quatro textos do mês e sua mensagem central. Atitude: assumir o ano com fé, gratidão e esperança. Prática: escrever um compromisso concreto para 2027.",
+      quebra:{
+        t3:"\"A caixinha do mês\" (5 min). Revisitar a caixa da primeira aula e mostrar o que a turma aprendeu no mês. Cada criança diz uma coisa que lembra.",
+        t6:"\"Balanço de quatro colunas\" (5 min). Escrever no quadro: lembrar, do Salmo 100; confiar, de Deuteronômio 8; esperar, de Lamentações 3; ser guardado, do Salmo 121. Cada criança escolhe a coluna que mais marcou e explica por quê."
+      },
+      historia:{
+        t3:"Relembrar as quatro histórias do mês em sequência, com imagens: as portas do templo, o maná no deserto, o sol nascendo de novo, o vigia no alto do muro. Depois dizer: tudo isso ensina a mesma coisa. Deus estava com a gente antes, está agora e vai estar depois.",
+        t6:"Síntese teológica do mês. O Salmo 100 mostra que a gratidão abre a porta. Deuteronômio 8 mostra que a memória protege a fé. Lamentações 3 mostra que, no meio da dor, a fidelidade de Deus se renova. O Salmo 121 mostra que o guarda não dorme. Cada texto responde a um momento da vida: quando está bem, quando está farto, quando está difícil, quando está inseguro. Perguntar: qual desses quatro momentos você está vivendo agora?"
+      },
+      aplicacao:{
+        t3:"O ano inteiro está na frente, e Deus já está lá. Podemos ficar com o coração leve. Cada criança diz uma coisa que quer fazer com Deus neste ano.",
+        t6:"Distinguir propósito de promessa. Propósito é o que eu decido fazer; promessa é o que Deus faz. Propor um compromisso de três partes: uma oração diária, um gesto semanal de gratidão e um pedido que vou entregar a Deus e esperar."
+      },
+      atividade:{
+        t3:"\"Meu barquinho do ano\" (10 a 15 min). Barquinho de papel com uma vela de papel; a criança desenha um pedido no barquinho. Explicar que o ano é uma viagem e que Deus vai no barco com a gente.",
+        t6:"\"Carta para dezembro de 2027\" (10 a 15 min). Cada criança escreve uma carta para si mesma, com três partes: o que agradeço, o que peço e o que me comprometo a fazer. Lacrar num envelope e abrir em dezembro."
+      },
+      materiais:["Caixa da primeira aula","Imagens","Papel","Canetinhas","Canetas","Envelope"],
+      musica:"A critério do orientador.",
+      oracao:"Oração de encerramento do mês, com agradecimento e entrega do ano que começa.",
+      professor:"Esta aula é de síntese, não de conteúdo novo. O objetivo é consolidar. Encerrar o mês com um compromisso escrito tem efeito pedagógico: a criança leva algo concreto para casa e a família participa. Vale fotografar as cartas e devolver em dezembro."
+    },
+    {
+      n:14, data:"31/01", dia:"Domingo", turno:"noite", selo:"3-5",
+      titulo:"Festa do obrigado", ref:"Salmo 100.4-5",
+      apoio:"Salmo 100.1-2 (ARC); Salmo 121.7-8 (ARC)",
+      mensagem:"Fechamos o mês com uma festa de gratidão. Relemos o que aprendemos e agradecemos juntos. Deus foi bom no mês inteiro, e podemos terminar janeiro com o coração cheio de obrigado.",
+      objetivos:"Conhecimento: recapitular as histórias do mês. Atitude: alegrar-se em celebrar com a turma. Prática: participar da oração coletiva de gratidão.",
+      quebra:{
+        t3:"\"A música do mês\" (5 min). Cantar juntos um dos cânticos usados no mês."
+      },
+      historia:{
+        t3:"Recontar, com ajuda das crianças, as quatro histórias principais: as portas com gratidão, o pão do deserto, o sol que nasce de novo e o vigia que não dorme. Usar objetos ou imagens como apoio."
+      },
+      aplicacao:{
+        t3:"Cada criança diz uma coisa que agradece do mês. Encerrar com um abraço coletivo."
+      },
+      atividade:{
+        t3:"\"Coroa da gratidão\" (8 a 10 min). Cada criança faz uma coroa de papel com a frase \"Deus foi bom para mim\" e enfeita com adesivos."
+      },
+      materiais:["Cartolina","Adesivos","Canetinhas","Tesoura sem ponta (uso do professor)"],
+      musica:"A critério do orientador.",
+      oracao:"Oração final festiva, com todos de mãos dadas.",
+      professor:"Encerrar o mês com celebração é parte do método. A alegria compartilhada associa o aprendizado bíblico a um momento bom, o que aumenta a retenção. Deixe o clima leve: este encontro é de gratidão, não de avaliação."
+    }
+  ];
+
+  /* ---------- ESTADO ---------- */
+  var state = { tab: "lideranca", lesson: 1, font: 0, read: false };
+  var DEFAULT_TAB = "lideranca";
+  var store = window.skipStore ? window.skipStore("plano-jan27", { tab: "lideranca", lesson: 1, font: 0, read: false }) : null;
+  function loadState() {
+    try {
+      var s = store ? store.get() : JSON.parse(localStorage.getItem("plano-jan27") || "null");
+      if (s) { state.tab = s.tab || DEFAULT_TAB; state.lesson = s.lesson || state.lesson; state.font = s.font || 0; state.read = !!s.read; }
+    } catch (e) {}
+  }
+  function saveState() {
+    if (store) store.set(state);
+    else { try { localStorage.setItem("plano-jan27", JSON.stringify(state)); } catch (e) {} }
+  }
+
+  /* ---------- UTILS ---------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function $(id) { return document.getElementById(id); }
+  function hl(text, q) {
+    var safe = esc(text);
+    if (!q) return safe;
+    var re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    return safe.replace(re, function (m) { return "<mark>" + m + "</mark>"; });
+  }
+  function selo(a) {
+    if (a.selo === "ambos") return '<span class="pill-tag tag-green">3–5 e 6–10 anos</span>';
+    return '<span class="pill-tag tag-amber">Somente 3–5 anos</span>';
+  }
+  function turnoLabel(a) { return a.dia + ", " + a.turno; }
+
+  /* ---------- RENDER AULA ---------- */
+  function renderLessonChips() {
+    var html = AULAS.map(function (a) {
+      var on = a.n === state.lesson ? "true" : "false";
+      var sel = a.selo === "3-5" ? '<span class="badge35">3–5</span>' : '';
+      return '<button type="button" class="chip" aria-pressed="' + on + '" aria-label="Aula ' + a.n + ', ' + a.data + ', ' + esc(a.titulo) + '" data-lesson="' + a.n + '">' + sel + '<span class="n">Aula ' + a.n + '</span><span class="d">' + a.data + '</span></button>';
+    }).join("");
+    $("lessonChips").innerHTML = html;
+  }
+
+  function versionBlock(label, t3, t6) {
+    var parts = '<div class="version"><div class="version-label">3 a 5 anos</div><p>' + esc(t3) + '</p></div>';
+    if (t6) parts += '<div class="version"><div class="version-label">6 a 10 anos</div><p>' + esc(t6) + '</p></div>';
+    return '<div class="block-label">' + label + '</div><div class="versions">' + parts + '</div>';
+  }
+
+  function renderLesson() {
+    var a = AULAS.filter(function (x) { return x.n === state.lesson; })[0] || AULAS[0];
+    state.lesson = a.n;
+    var mats = a.materiais.join(" · ");
+    var quebra = a.quebra.t6 ? versionBlock("Quebra-gelo (5 min)", a.quebra.t3, a.quebra.t6) : versionBlock("Quebra-gelo (5 min)", a.quebra.t3, null);
+    var hist = a.historia.t6 ? versionBlock("História bíblica (15 a 20 min)", a.historia.t3, a.historia.t6) : versionBlock("História bíblica (10 a 12 min)", a.historia.t3, null);
+    var apl = a.aplicacao.t6 ? versionBlock("Aplicação prática (5 a 10 min)", a.aplicacao.t3, a.aplicacao.t6) : versionBlock("Aplicação prática (5 a 10 min)", a.aplicacao.t3, null);
+    var ativ = a.atividade.t6 ? versionBlock("Atividade (10 a 15 min)", a.atividade.t3, a.atividade.t6) : versionBlock("Atividade (8 a 10 min)", a.atividade.t3, null);
+    var matList = a.materiais.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("");
+
+    var html = '' +
+      '<div class="panel-view">' +
+      '<div class="lesson-head">' +
+        '<div class="meta">Aula ' + a.n + ' · ' + esc(a.data) + ' · ' + esc(turnoLabel(a)) + '</div>' +
+        '<h2>' + esc(a.titulo) + '</h2>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+          selo(a) +
+          '<span class="pill-tag tag-neutral">' + esc(a.ref) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="materials-strip"><strong>Materiais:</strong> ' + esc(mats) + '</div>' +
+      '<div class="card lesson-body">' +
+        '<div class="block-label" style="margin-top:0">Texto central</div><p><strong>' + esc(a.ref) + '</strong></p>' +
+        '<div class="block-label">Versículos de apoio</div><p class="small muted">' + esc(a.apoio) + '</p>' +
+        '<div class="block-label">Mensagem principal</div><p>' + esc(a.mensagem) + '</p>' +
+        '<div class="block-label">Objetivos</div><p>' + esc(a.objetivos) + '</p>' +
+        quebra + hist + apl + ativ +
+        '<div class="mats-box"><h3>Materiais desta aula</h3><ul>' + matList + '</ul></div>' +
+        '<div class="block-label">Música</div><p>' + esc(a.musica) + '</p>' +
+        '<div class="block-label">Oração</div><p>' + esc(a.oracao) + '</p>' +
+        '<div class="block-label">Para o professor</div><p>' + esc(a.professor) + '</p>' +
+      '</div>' +
+      '</div>';
+    $("lessonView").innerHTML = html;
+    renderLessonChips();
+    $("prevLesson").disabled = a.n <= 1;
+    $("nextLesson").disabled = a.n >= AULAS.length;
+    saveState();
+  }
+
+  function goLesson(n) {
+    if (n < 1 || n > AULAS.length) return;
+    state.lesson = n;
+    showTab("aulas");
+    renderLesson();
+    history.replaceState(null, "", "#aula-" + n);
+    var view = $("lessonView");
+    if (view && view.scrollIntoView) view.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function printCurrentLesson() {
+    showTab("aulas");
+    document.body.classList.add("print-only-current");
+    window.addEventListener("afterprint", function once() {
+      document.body.classList.remove("print-only-current");
+      window.removeEventListener("afterprint", once);
+    });
+    window.print();
+  }
+
+  /* ---------- CRONOGRAMA ---------- */
+  function renderSchedule() {
+    $("schedGrid").innerHTML = AULAS.map(function (a) {
+      return '<button type="button" class="sched-card" data-lesson="' + a.n + '">' +
+        '<div class="sched-num">' + a.n + '</div>' +
+        '<div class="sched-body">' +
+          '<div class="sched-date">' + esc(a.data) + '</div>' +
+          '<div class="sched-day">' + esc(turnoLabel(a)) + '</div>' +
+          '<div class="sched-title">' + esc(a.titulo) + '</div>' +
+          '<div class="sched-ref">' + esc(a.ref) + '</div>' +
+          selo(a) +
+        '</div></button>';
+    }).join("");
+  }
+
+
+  /* ---------- ABAS ---------- */
+  var TABS = ["aulas","cronograma","lideranca","introducao","orientacoes","conclusao"];
+  function showTab(name) {
+    if (TABS.indexOf(name) < 0) name = "aulas";
+    state.tab = name;
+    TABS.forEach(function (t) {
+      var sec = $("tab-" + t);
+      if (sec) sec.hidden = t !== name;
+    });
+    $("searchView").hidden = true;
+    document.querySelectorAll(".pill").forEach(function (b) {
+      b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false");
+    });
+    saveState();
+  }
+
+  /* ---------- BUSCA ---------- */
+  function buildIndex() {
+    var idx = [];
+    AULAS.forEach(function (a) {
+      var base = "Aula " + a.n + " · " + a.data + " · " + a.titulo;
+      idx.push({ lesson: a.n, where: base + " · Texto central", text: a.ref + " " + a.mensagem });
+      idx.push({ lesson: a.n, where: base + " · Objetivos", text: a.objetivos });
+      idx.push({ lesson: a.n, where: base + " · Quebra-gelo", text: a.quebra.t3 + " " + (a.quebra.t6 || "") });
+      idx.push({ lesson: a.n, where: base + " · História bíblica", text: a.historia.t3 + " " + (a.historia.t6 || "") });
+      idx.push({ lesson: a.n, where: base + " · Aplicação prática", text: a.aplicacao.t3 + " " + (a.aplicacao.t6 || "") });
+      idx.push({ lesson: a.n, where: base + " · Atividade", text: a.atividade.t3 + " " + (a.atividade.t6 || "") });
+      idx.push({ lesson: a.n, where: base + " · Materiais", text: a.materiais.join(", ") });
+      idx.push({ lesson: a.n, where: base + " · Oração", text: a.oracao });
+      idx.push({ lesson: a.n, where: base + " · Para o professor", text: a.professor });
+    });
+    var extras = [
+      { where: "Liderança · Palavra pastoral", text: "Ministério Infantil Começamos um ano novo tema gratidão esperança Salmo 100 Deuteronômio 8 Lamentações 3 Salmo 121 Cristiano Pesset" },
+      { where: "Liderança · Palavra da líder", text: "Querida equipe Janeiro recomeça gratidão esperança portas do templo maná vigia Thalita Santos do Reis" },
+      { where: "Introdução", text: "primeiro plano de ensino de 2027 formato unificado com camadas quatro itens duas versões domingos à noite repetir é ensinar metas do mês" },
+
+      { where: "Orientações", text: "Prepare o ambiente Como usar este documento Gestão do tempo Bíblia sempre aberta Oração participativa Avaliação do piloto" },
+      { where: "Conclusão", text: "começar o ano com Deus gratidão esperança primeiro plano unificado Rondonópolis dezembro de 2026" }
+    ];
+    extras.forEach(function (e) { idx.push({ lesson: null, where: e.where, text: e.text }); });
+    return idx;
+  }
+  var INDEX = buildIndex();
+
+  function snippet(text, q) {
+    var lower = text.toLowerCase(), i = lower.indexOf(q.toLowerCase());
+    if (i < 0) return text.slice(0, 160);
+    var start = Math.max(0, i - 70), end = Math.min(text.length, i + q.length + 90);
+    return (start > 0 ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
+  }
+
+  function runSearch(raw) {
+    var q = raw.trim();
+    var view = $("searchView");
+    if (q.length < 2) {
+      view.hidden = true;
+      view.innerHTML = "";
+      Array.prototype.forEach.call(document.querySelectorAll("main > section[id^='tab-']"), function (s) { s.hidden = s.id !== "tab-" + state.tab; });
+      return;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("main > section[id^='tab-']"), function (s) { s.hidden = true; });
+    var lower = q.toLowerCase();
+    var results = INDEX.filter(function (r) {
+      return (r.text + " " + r.where).toLowerCase().indexOf(lower) >= 0;
+    });
+    var head = results.length
+      ? '<p class="results-head"><strong>' + results.length + '</strong> resultado' + (results.length > 1 ? 's' : '') + ' para “' + esc(q) + '”</p>'
+      : '<div class="empty card"><p><strong>Nenhum resultado para “' + esc(q) + '”.</strong></p><p class="small">Tente outra palavra ou um trecho menor. A busca procura em todas as aulas e seções.</p></div>';
+    var list = results.map(function (r) {
+      var attr = r.lesson ? ' data-lesson="' + r.lesson + '"' : ' data-tab="' + (r.where.indexOf("Liderança") === 0 ? "lideranca" : r.where.indexOf("Introdução") === 0 ? "introducao" : r.where.indexOf("Orientações") === 0 ? "orientacoes" : "conclusao") + '"';
+      return '<button type="button" class="card result" style="display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer"' + attr + '>' +
+        '<div class="where">' + esc(r.where) + '</div>' +
+        '<p>' + hl(snippet(r.text, q), q) + '</p></button>';
+    }).join("");
+    view.innerHTML = '<h2 class="section-title">Resultados da busca</h2>' + head + list;
+    view.hidden = false;
+  }
+
+  /* ---------- FONTE ---------- */
+  var FONT_STEPS = [16, 17, 19, 21, 23];
+  function applyFont() {
+    var step = Math.max(0, Math.min(FONT_STEPS.length - 1, state.font));
+    document.body.style.fontSize = FONT_STEPS[step] + "px";
+    document.body.classList.toggle("reading", state.read);
+    $("readMode").setAttribute("aria-pressed", state.read ? "true" : "false");
+    $("fontDown").disabled = step <= 0;
+    $("fontUp").disabled = step >= FONT_STEPS.length - 1;
+    saveState();
+  }
+
+
+  /* ---------- EVENTOS ---------- */
+  function bind() {
+    $("tabs").addEventListener("click", function (e) {
+      var b = e.target.closest(".pill");
+      if (b) { showTab(b.dataset.tab); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    $("lessonChips").addEventListener("click", function (e) {
+      var b = e.target.closest(".chip");
+      if (b) goLesson(parseInt(b.dataset.lesson, 10));
+    });
+    $("schedGrid").addEventListener("click", function (e) {
+      var b = e.target.closest(".sched-card");
+      if (b) goLesson(parseInt(b.dataset.lesson, 10));
+    });
+    $("searchView").addEventListener("click", function (e) {
+      var b = e.target.closest(".result");
+      if (!b) return;
+      $("searchInput").value = "";
+      $("searchClear").hidden = true;
+      runSearch("");
+      if (b.dataset.lesson) goLesson(parseInt(b.dataset.lesson, 10));
+      else showTab(b.dataset.tab);
+    });
+    $("prevLesson").addEventListener("click", function () { goLesson(state.lesson - 1); });
+    $("nextLesson").addEventListener("click", function () { goLesson(state.lesson + 1); });
+    $("searchInput").addEventListener("input", function (e) {
+      $("searchClear").hidden = !e.target.value;
+      runSearch(e.target.value);
+    });
+    $("searchClear").addEventListener("click", function () {
+      $("searchInput").value = "";
+      $("searchClear").hidden = true;
+      runSearch("");
+      $("searchInput").focus();
+    });
+    $("fontUp").addEventListener("click", function () { state.font++; applyFont(); });
+    $("fontDown").addEventListener("click", function () { state.font--; applyFont(); });
+    $("readMode").addEventListener("click", function () {
+      state.read = !state.read;
+      if (state.read) state.font = Math.max(state.font, 2);
+      applyFont();
+    });
+    $("toTop").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    $("printLesson").addEventListener("click", printCurrentLesson);
+    $("printCurrent").addEventListener("click", printCurrentLesson);
+    window.addEventListener("scroll", function () {
+      $("toTop").classList.toggle("show", window.scrollY > 400);
+    }, { passive: true });
+    window.addEventListener("hashchange", readHash);
+    var hdr = $("siteHeader");
+    function setHdr() { document.documentElement.style.setProperty("--hdr", hdr.offsetHeight + "px"); }
+    setHdr(); window.addEventListener("resize", setHdr);
+  }
+
+  function readHash() {
+    var m = location.hash.match(/^#aula-(\d+)$/);
+    if (m) { goLesson(parseInt(m[1], 10)); }
+  }
+
+  /* ---------- INÍCIO ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    loadState();
+    renderSchedule();
+    bind();
+    applyFont();
+    showTab(state.tab);
+    var m = location.hash.match(/^#aula-(\d+)$/);
+    if (m) state.lesson = parseInt(m[1], 10);
+    renderLesson();
+    if (m) showTab("aulas");
+    else showTab(state.tab);
+  });
+})();
+</script>
+</body>
+</html>
